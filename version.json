@@ -1,12 +1,12 @@
 {
  "version": "0.0.0",
- "date": "2026-11-21",
- "commit": "65d61d2",
+ "date": "2026-11-29",
+ "commit": "7643ceb",
  "dirty": false,
  "dev": false,
- "data_sha256": "ebf3e35e7bdea419af924fcbccca5f43a25fab20efffcec0466a6879035a4f15",
+ "data_sha256": "839c1b0a283ee7723421d7cd9094c71c073516dec18fa2966cc75d752124927c",
  "text": {
-  "ko": "v0.0.0 · 2026-11-21 · 커밋 65d61d2",
-  "en": "v0.0.0 · 2026-11-21 · commit 65d61d2"
+  "ko": "v0.0.0 · 2026-11-29 · 커밋 7643ceb",
+  "en": "v0.0.0 · 2026-11-29 · commit 7643ceb"
  }
 }

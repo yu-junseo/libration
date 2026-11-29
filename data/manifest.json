@@ -2,7 +2,7 @@
  "schema": "lagrange-web",
  "schema_version": "1.0.0",
  "generated": {
-  "git_commit": "c83f9b0"
+  "git_commit": "bac7186"
  },
  "constants": {
   "mu": 3.040423404763651e-06,
@@ -184,7 +184,7 @@
   }
  ],
  "source_hash": {
-  "sha256": "233ce6ad13b196912e16734bc82d7568f6b41d8b501014756c8332f0bd1008cf",
+  "sha256": "887fbb33ac665113fa89e26f2ccff2f4d890d78a748a344958c0ad1aca58dc03",
   "entries": [
    "web_export.py"
   ],
@@ -247,7 +247,7 @@
   "theta_offset_rad": 1.7489576600423322,
   "theta_note": "관성 모드 θ(t) = θ₀ + (t − t_e)/시간 단위. θ₀ = t_e (2026-01-01 00:00 TDB) 의 EMB 태양 중심 황경 → 관성 x 축 = 황도 J2000 X (설계 11-1 ① 확정 2026-10-27). z = CR3BP 궤도면 법선 ≈ 황도 북극 (근사)",
   "theta_source": "data/horizons 3 시간 표 첫 마디 (태양·EMB, SSB 황도 J2000) — web_export.py",
-  "ref_commit": "70e162f",
+  "ref_commit": "f58ebc5",
   "radii_km": {
    "sun": {
     "km": 695700.0,

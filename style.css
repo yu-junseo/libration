@@ -99,7 +99,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .layer-panel { display: grid; gap: 8px; font-size: var(--fs-body); }
 .preset-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .preset-row button { font-size: var(--fs-body); padding: 4px 12px; border-radius: 999px; }
+.preset-title { color: var(--muted); font-size: var(--fs-small); margin-right: 2px; }
 .preset-status { color: var(--muted); font-size: var(--fs-small); margin-left: 4px; }
+body[data-mode="general"] .preset-row { display: none; }   /* 검수 1 차 6 번: 일반 모드는 보기 수준 (깔끔 · 탐색 · 연구) 선택 없음 — 보기 단추 (진짜 크기 · 기본으로 = 깔끔) 만 */
 .layer-group { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px 6px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
 .layer-group legend { color: var(--muted); font-size: var(--fs-small); padding: 0 4px; }
 .layer-group label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
@@ -174,6 +176,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .lab-sign { grid-template-columns: 118px auto auto 1fr; }
 .lab-val { font-variant-numeric: tabular-nums; color: var(--muted); font-size: var(--fs-small); text-align: right; }
 .lab-row input[type=range] { width: 100%; }
+.lab-row .lab-def { grid-column: 1 / -1; margin: -6px 0 2px; color: var(--muted); font-size: var(--fs-small); line-height: 1.35; }   /* 검수 1 차 12 번 */
 .lab-row input.banded { background: linear-gradient(90deg, transparent var(--band-a), rgba(90, 165, 255, 0.28) var(--band-a), rgba(90, 165, 255, 0.28) var(--band-b), transparent var(--band-b)); border-radius: 4px; }
 .lab-outside { display: flex; gap: 6px; align-items: center; font-size: var(--fs-small); color: var(--external); }
 .lab-flags { min-height: 4px; margin: 2px 0; }
@@ -232,12 +235,28 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .sim-ops-band { width: 100%; max-width: 360px; height: auto; display: block; margin: 4px 0; }
 .sim-ops-badge { display: inline-block; border: 1px dashed #e8c872; color: #e8c872; border-radius: 4px; padding: 1px 6px; font-size: var(--fs-small, 12px); margin: 2px 0; }
 .sim-ops-table td, .sim-ops-table th { font-size: var(--fs-small, 12px); }
+/* 5 ~ 95 % 띠 그림 (ui/sim.js bandSvg) — 검수 1 차 11 번: 전에는 이 규칙이 없어 SVG 기본값 (채움 검정 · 글자 검정) 으로 그려졌다 (그리기만) */
+.sim-bandsvg { width: 100%; max-width: 360px; height: auto; display: block; margin: 4px 0; background: rgba(4, 6, 12, .55); border-radius: 4px; }
+.sim-bandsvg .sim-band-fill { fill: rgba(90, 165, 255, .35); stroke: rgba(127, 190, 255, .7); stroke-width: .6; }
+.sim-bandsvg .sim-band-mid { fill: none; stroke: #d6e8ff; stroke-width: 1.4; }
+.sim-bandsvg .sim-band-lim { fill: none; stroke: #ff8a7a; stroke-width: 1; stroke-dasharray: 4 3; }
+.sim-bandsvg .sim-band-grid { fill: none; stroke: rgba(163, 174, 196, .22); stroke-width: .6; }
+.sim-bandsvg .sim-band-ax { fill: #c3cbdb; font-size: 9px; }
+.sim-bandsvg .sim-band-cur { fill: none; stroke: #ffd166; stroke-width: 1; }
 .sim-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 4px; }
+.sim-xcheck { border: 1px solid currentColor; border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; }   /* 설계 16-12: 대조 못 통과한 설정 — 참고용 안내 (눈에 띄게, k-warn 색) */
+.sim-xcheck-detail { display: block; margin-top: 4px; }
 .sim-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 3px 0; font-size: var(--fs-body); }
 .sim-lab { color: var(--muted); min-width: 150px; }
 .sim-browser, .sim-judge { font-size: var(--fs-small); color: var(--muted); }
 .sim-bad { color: #ff9e80; } .sim-best td { font-weight: 700; }
 .sim-rectable td, .sim-rectable th { padding: 2px 6px; text-align: right; }
+/* 검수 1 차 15 번: 실제 JWST 운용과 다르다는 안내 (카드 맨 위, 눈에 띄게) · 10 번 추천 범위 문구 */
+.sim-opscmp { border: 1px solid #f0a23b; background: rgba(240, 162, 59, .10); border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; font-size: var(--fs-body); }
+.sim-opscmp strong { color: #ffc680; display: block; margin-bottom: 2px; }
+.sim-opscmp p { margin: 2px 0; }
+.sim-rec-scope { color: #ffc680; font-size: var(--fs-small); margin: 2px 0 6px; }
+.sim-sched-tail td { color: var(--muted); }
 .sim-band { position: absolute; left: 6px; right: 6px; top: 3px; height: 5px; pointer-events: none; }
 .k-touch .sim-band { top: 11px; }
 .sim-bwin { position: absolute; top: 0; height: 100%; background: rgba(127, 209, 255, .45); border-radius: 1px; }
@@ -366,7 +385,7 @@ body.k-phone .sim .sim-row { grid-template-columns: 96px 1fr 64px 34px; }
 .k-scrim { position: fixed; left: 0; right: 0; z-index: 2; pointer-events: none; }
 .k-scrim.k-top { top: 0; height: var(--scrim-top-h); background: var(--scrim-top); }
 .k-scrim.k-bottom { bottom: 0; height: var(--scrim-bottom-h); background: var(--scrim-bottom); }
-.k-touch .k-scrim.k-top, .k-scrim.k-top.k-touch { height: 140px; }
+.k-touch .k-scrim.k-top, .k-scrim.k-top.k-touch { height: 168px; }   /* 그라디언트 끝 (168 px) 과 같게 — 검수 17 번. 공개판 휴대폰 높이 · 단계는 shell.css (sat 포함) */
 .k-touch .k-scrim.k-bottom, .k-scrim.k-bottom.k-touch { height: 360px; background: linear-gradient(to top, rgba(0, 0, 0, .78) 0, rgba(0, 0, 0, .70) 270px, rgba(0, 0, 0, .30) 320px, rgba(0, 0, 0, 0) 360px); }
 .k-bare { color: var(--fg-scene); text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
 .k-bare .k-sub { color: var(--fg-scene-2); }
@@ -496,6 +515,16 @@ body.touring #hint { display: none; }
 .k-touch .k-tour .k-btn { height: 44px; min-width: 44px; }
 .k-touch .k-tour .k-close { width: 44px; height: 44px; }
 .k-touch .k-tnum .num { min-height: 44px; }
+/* 휴대폰 둘러보기 (검수 1 차 2 번, 2026-11-23 사용자 요구): 둘러보기 중에는 아래 시간 막대 · 재생 막대 · 출처 줄을 숨기고 카드를 화면 아래로 — 끝내면 원래대로 (touring 클래스가 빠짐) */
+body.k-phone.touring #timebar, body.k-phone.touring #strip { display: none; }
+body.k-phone .k-tour { bottom: calc(12px + var(--sab)); }
+.k-tour .k-tfold { display: none; }
+body.k-phone .k-tour .k-tfold { display: inline-flex; margin-left: auto; height: 44px; }
+body.k-phone .k-tour .k-tfold + .k-close { margin-left: 0; }
+.k-tour.k-tfolded #tour-text, .k-tour.k-tfolded .k-tpaused { display: none; }
+.k-tour.k-tfolded { padding-top: 4px; padding-bottom: 4px; }                         /* 접으면 제목 한 줄 + 이전 · 다음 (높이 ≤ 130 px — 설계 16-1 2 번) */
+.k-tour.k-tfolded .k-ttitle { margin: 0; font-size: 15px; }
+.k-tour.k-tfolded .k-tfoot { margin-top: 2px; }
 
 /* ================================================================ 대상 목록 (왼쪽 세로 판) */
 .k-lhead { display: flex; align-items: center; gap: 8px; padding: 60px 16px 6px 24px; }
@@ -673,7 +702,10 @@ body[data-mode="expert"] :is(#info, #timebar, #status, #tour) .tag:not(.tag-appr
 /* safe-area (노치·홈 막대): env() 는 여기서만 읽고 자리는 모두 이 변수로 — 시험 (ui.spec Phase 5) 이 변수를 바꿔 노치를 흉내 낸다. index.html viewport-fit=cover */
 :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
 .k-safeprobe { position: fixed; left: 0; top: 0; width: 0; height: 0; padding: var(--sat) 0 0 0; visibility: hidden; pointer-events: none; }
-.k-touch .k-scrim.k-top { height: calc(140px + var(--sat)); }
+/* 검수 17 번 (2026-11-23, 설계 16-5): 전에는 높이 140 px + sat 인데 그라디언트는 168 px 에서 0 이라 140 px 에서 불투명도 0.15 로 잘려 가로 줄이 보였다 (사파리 탭 화면, sat 0).
+   PC 와 같은 모양으로 — 높이 168 px + sat, 단계는 sat 만큼 아래로 (위 막대가 놓이는 진한 부분은 그대로, 끝에서 0) */
+.k-touch .k-scrim.k-top { height: calc(168px + var(--sat));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .70) 0, rgba(0, 0, 0, .64) calc(64px + var(--sat)), rgba(0, 0, 0, .30) calc(112px + var(--sat)), rgba(0, 0, 0, 0) calc(168px + var(--sat))); }
 .layout-hybrid #update { top: calc(56px + var(--sat)); right: calc(16px + var(--sar)); }
 .k-touch #source { top: calc(64px + var(--sat)); }
 
