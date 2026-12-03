@@ -57,7 +57,10 @@ body.panel-collapsed .panel-toggle { float: none; }
 #source code { font-size: var(--fs-body); }
 #source .close { margin-top: 8px; }
 #update { position: fixed; bottom: 34px; right: 16px; background: #3a2a0c; border-color: var(--external); z-index: 20; }
-#error { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #3b0d12; border: 1px solid #e05561; padding: 8px 12px; border-radius: 8px; }
+#error { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #3b0d12; border: 1px solid #e05561; padding: 8px 12px; border-radius: 8px; z-index: 40; max-width: calc(100vw - 32px); }
+/* 시작 오류 (수정목록 21, 설계 19): 한 줄 글 + 새로고침 단추. 어떤 판 · 패널보다 위 (z-index 40 — 지금 쓰는 가장 큰 값 20 보다 큼) */
+#error p { margin: 0 0 8px; }
+#error button { font: inherit; color: inherit; background: transparent; border: 1px solid #e05561; border-radius: 6px; padding: 4px 12px; min-height: 28px; cursor: pointer; }
 #version { position: fixed; bottom: 8px; right: 16px; color: var(--muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
 
 /* ---- 이름표 (CSS 글자 — 확대해도 선명) */
